@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { orderColumns } from './columns'
-import type { Order } from './orders'
+import { STATUS_LABELS, type Order, type OrderStatus } from './orders'
 import { useTableState } from './useTableState'
 
 type OrdersTableProps = {
@@ -8,10 +9,32 @@ type OrdersTableProps = {
 }
 
 export function OrdersTable({ orders, pageSize = 5 }: OrdersTableProps) {
-  const { pageRows, page, pageCount, total, nextPage, prevPage } = useTableState(orders, { pageSize })
+  const [status, setStatus] = useState<OrderStatus | 'all'>('all')
+  const filteredOrders = status === 'all' ? orders : orders.filter((order) => order.status === status)
+  const { pageRows, page, pageCount, total, goToPage, nextPage, prevPage } = useTableState(filteredOrders, { pageSize })
+
+  const handleStatusChange = (nextStatus: OrderStatus | 'all') => {
+    setStatus(nextStatus)
+    goToPage(1)
+  }
 
   return (
     <section className="orders">
+      <label>
+        Filter by status
+        <select
+          value={status}
+          onChange={(event) => handleStatusChange(event.target.value as OrderStatus | 'all')}
+        >
+          <option value="all">All statuses</option>
+          {Object.entries(STATUS_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <table aria-label="Orders">
         <thead>
           <tr>
@@ -46,7 +69,7 @@ export function OrdersTable({ orders, pageSize = 5 }: OrdersTableProps) {
           Previous
         </button>
         <span>
-          Page {page} of {pageCount} · {total} orders
+          Page {page} of {pageCount} · {total} {total === 1 ? 'order' : 'orders'}
         </span>
         <button type="button" onClick={nextPage} disabled={page === pageCount}>
           Next

@@ -53,4 +53,43 @@ describe('OrdersTable', () => {
     expect(screen.getByText('No orders found')).toBeTruthy()
     expect(screen.getByText('Page 1 of 1 · 0 orders')).toBeTruthy()
   })
+
+  it('filters orders by status and updates the count', async () => {
+    const user = userEvent.setup()
+    render(<OrdersTable orders={orders} />)
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by status' }), 'shipped')
+
+    expect(firstCells()).toEqual(['ORD-1002', 'ORD-1007', 'ORD-1010'])
+    expect(screen.getByText('Page 1 of 1 · 3 orders')).toBeTruthy()
+  })
+
+  it('returns to the first page when the status filter changes', async () => {
+    const user = userEvent.setup()
+    const manyPaidOrders = Array.from({ length: 7 }, (_, index) => ({
+      ...orders[0],
+      id: `ORD-PAID-${index + 1}`,
+    }))
+    const tableOrders = [...manyPaidOrders, { ...orders[2], id: 'ORD-PENDING-1' }]
+    render(<OrdersTable orders={tableOrders} pageSize={5} />)
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by status' }), 'paid')
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByText('Page 2 of 2 · 7 orders')).toBeTruthy()
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by status' }), 'pending')
+
+    expect(firstCells()).toEqual(['ORD-PENDING-1'])
+    expect(screen.getByText('Page 1 of 1 · 1 order')).toBeTruthy()
+  })
+
+  it('shows the empty state when the selected status has no matching orders', async () => {
+    const user = userEvent.setup()
+    render(<OrdersTable orders={[orders[0]]} />)
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Filter by status' }), 'refunded')
+
+    expect(screen.getByText('No orders found')).toBeTruthy()
+    expect(screen.getByText('Page 1 of 1 · 0 orders')).toBeTruthy()
+  })
 })
