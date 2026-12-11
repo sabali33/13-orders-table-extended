@@ -35,34 +35,36 @@ export function OrdersTable({ orders, pageSize = 5 }: OrdersTableProps) {
         </select>
       </label>
 
-      <table aria-label="Orders">
-        <thead>
-          <tr>
-            {orderColumns.map((column) => (
-              <th key={column.key} scope="col" style={{ textAlign: column.align ?? 'left' }}>
-                {column.header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {pageRows.length === 0 ? (
+      <div className="orders-table-wrap">
+        <table aria-label="Orders">
+          <thead>
             <tr>
-              <td colSpan={orderColumns.length}>No orders found</td>
-            </tr>
-          ) : (
-            pageRows.map((order) => (
-              <tr key={order.id}>
                 {orderColumns.map((column) => (
-                  <td key={column.key} style={{ textAlign: column.align ?? 'left' }}>
-                    {column.render ? column.render(order) : String(order[column.key])}
-                  </td>
+                <th key={column.key} scope="col" style={{ textAlign: column.align ?? 'left' }}>
+                  {column.header}
+                </th>
                 ))}
+            </tr>
+          </thead>
+          <tbody>
+            {pageRows.length === 0 ? (
+              <tr>
+                <td colSpan={orderColumns.length}>No orders found</td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : (
+              pageRows.map((order) => (
+                <tr key={order.id}>
+                  {orderColumns.map((column) => (
+                    <td key={column.key} style={{ textAlign: column.align ?? 'left' }}>
+                      {column.render ? column.render(order) : String(order[column.key])}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
 
       <nav aria-label="Pagination" className="orders-pagination">
         <button type="button" onClick={prevPage} disabled={page === 1}>

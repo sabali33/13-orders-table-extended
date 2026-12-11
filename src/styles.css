@@ -1,0 +1,186 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #182230;
+  background: #f4f6f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+main {
+  width: min(100% - 40px, 1120px);
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+h1 {
+  margin: 0 0 28px;
+  color: #101828;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.orders {
+  overflow: hidden;
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(16 24 40 / 5%);
+}
+
+.orders > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  color: #475467;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.orders select {
+  min-width: 172px;
+  padding: 9px 36px 9px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #182230;
+  cursor: pointer;
+}
+
+.orders-table-wrap {
+  overflow-x: auto;
+}
+
+.orders table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.orders thead {
+  background: #f8fafc;
+}
+
+.orders th,
+.orders td {
+  padding: 14px 22px;
+  border-top: 1px solid #eaecf0;
+}
+
+.orders th {
+  color: #667085;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.orders td {
+  color: #344054;
+  font-size: 0.9rem;
+}
+
+.orders tbody tr:hover {
+  background: #f9fafb;
+}
+
+.orders tbody tr:only-child td[colspan] {
+  padding: 36px 22px;
+  color: #667085;
+  text-align: center;
+}
+
+.orders-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-top: 1px solid #eaecf0;
+  color: #667085;
+  font-size: 0.875rem;
+}
+
+.orders-pagination button {
+  padding: 8px 13px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #344054;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.orders-pagination button:hover:not(:disabled) {
+  border-color: #98a2b3;
+  background: #f9fafb;
+}
+
+.orders-pagination button:disabled {
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+:is(button, select):focus-visible {
+  outline: 3px solid rgb(46 111 224 / 35%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  main {
+    width: min(100% - 24px, 1120px);
+    padding: 36px 0;
+  }
+
+  .orders > label {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .orders select {
+    width: 100%;
+  }
+
+  .orders th,
+  .orders td {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .orders-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 16px;
+  }
+
+  .orders-pagination span {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+}
